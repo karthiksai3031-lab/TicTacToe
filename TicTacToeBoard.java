@@ -1,60 +1,137 @@
-
 import java.util.Random;
+import java.util.Scanner;
 
-public class TicTacToeBoard{
+public class TicTacToeBoard {
 
-    // Function to check if move is valid
-    public static boolean isValidMove(char[] board, int slot) {
-        if (board[slot] == ' ') {
-            return true;
+    static char[] board = {
+        ' ', ' ', ' ',
+        ' ', ' ', ' ',
+        ' ', ' ', ' '
+    };
+
+    static boolean gameWon = false;
+    static boolean draw = false;
+    static char currentPlayer = 'X'; // Player starts
+
+    public static void main(String[] args) {
+
+        // Main game loop
+        while (!gameWon && !draw) {
+
+            displayBoard();
+
+            if (currentPlayer == 'X') {
+                playerMove();
+            } else {
+                computerMove();
+            }
+
+            // Check game state
+            gameWon = checkWin(currentPlayer);
+            draw = checkDraw();
+
+            // Switch turn if game not finished
+            if (!gameWon && !draw) {
+                switchTurn();
+            }
         }
-        return false;
+
+        displayBoard();
+
+        if (gameWon) {
+            System.out.println("Player " + currentPlayer + " wins!");
+        } else {
+            System.out.println("Game is a draw.");
+        }
     }
 
-    // Function for computer to make a random move
-    public static void computerMove(char[] board) {
+    // Player move
+    public static void playerMove() {
+        Scanner scanner = new Scanner(System.in);
+        int slot;
+
+        while (true) {
+            System.out.print("Enter slot (1-9): ");
+            slot = scanner.nextInt() - 1;
+
+            if (isValidMove(slot)) {
+                board[slot] = 'X';
+                break;
+            } else {
+                System.out.println("Invalid move. Try again.");
+            }
+        }
+    }
+
+    // Computer random move
+    public static void computerMove() {
         Random rand = new Random();
         int slot;
 
-        // Loop until a valid slot is found
         while (true) {
-
-            // Generate random number from 0 to 8
             slot = rand.nextInt(9);
 
-            // Check validity using reused logic
-            if (isValidMove(board, slot)) {
-                board[slot] = 'O'; // Computer symbol
-                System.out.println("Computer placed O in slot: " + (slot + 1));
+            if (isValidMove(slot)) {
+                board[slot] = 'O';
+                System.out.println("Computer chose slot: " + (slot + 1));
                 break;
             }
         }
     }
 
-    // Main method to test the function
-    public static void main(String[] args) {
+    // Check valid move
+    public static boolean isValidMove(int slot) {
+        return board[slot] == ' ';
+    }
 
-        // Create board with 9 empty spaces
-        char[] board = {
-            ' ', ' ', ' ',
-            ' ', ' ', ' ',
-            ' ', ' ', ' '
+    // Switch turn
+    public static void switchTurn() {
+        if (currentPlayer == 'X') {
+            currentPlayer = 'O';
+        } else {
+            currentPlayer = 'X';
+        }
+    }
+
+    // Check win condition
+    public static boolean checkWin(char player) {
+
+        int[][] winPositions = {
+            {0,1,2}, {3,4,5}, {6,7,8}, // rows
+            {0,3,6}, {1,4,7}, {2,5,8}, // columns
+            {0,4,8}, {2,4,6}           // diagonals
         };
 
-        // Example: mark some slots as already taken
-        board[0] = 'X';
-        board[4] = 'X';
+        for (int[] pos : winPositions) {
+            if (board[pos[0]] == player &&
+                board[pos[1]] == player &&
+                board[pos[2]] == player) {
+                return true;
+            }
+        }
 
-        // Call computer move
-        computerMove(board);
+        return false;
+    }
 
-        // Display board
-        System.out.println("\nCurrent Board:");
+    // Check draw condition
+    public static boolean checkDraw() {
+        for (char c : board) {
+            if (c == ' ') {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // Display board
+    public static void displayBoard() {
+        System.out.println();
         for (int i = 0; i < board.length; i++) {
             System.out.print(board[i] + " ");
             if ((i + 1) % 3 == 0) {
                 System.out.println();
             }
         }
+        System.out.println();
     }
 }
