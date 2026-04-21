@@ -1,21 +1,39 @@
 public class TicTacToeBoard{
 
-    // Utility method to convert slot number to row and column
-    public static int[] convertSlotToPosition(int slot) {
-        int row = (slot - 1) / 3; // Division
-        int col = (slot - 1) % 3; // Modulo
+    // Method to validate move
+    public static boolean isValidMove(char[][] board, int row, int col) {
 
-        return new int[] { row, col };
+        // Boundary checking (row and column must be 0–2)
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            return false;
+        }
+
+        // Check if cell is empty
+        if (board[row][col] != ' ') {
+            return false;
+        }
+
+        // Move is valid
+        return true;
     }
 
     // Example usage
     public static void main(String[] args) {
-        int slot = 5;
 
-        int[] position = convertSlotToPosition(slot);
+        // Create empty board
+        char[][] board = {
+            {' ', ' ', ' '},
+            {' ', ' ', ' '},
+            {' ', ' ', ' '}
+        };
 
-        System.out.println("Slot: " + slot);
-        System.out.println("Row: " + position[0]);
-        System.out.println("Column: " + position[1]);
+        int row = 1;
+        int col = 1;
+
+        if (isValidMove(board, row, col)) {
+            System.out.println("Move accepted");
+        } else {
+            System.out.println("Move rejected");
+        }
     }
 }
