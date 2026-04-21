@@ -1,25 +1,29 @@
-public class TicTacToeBoard {
+import java.util.Scanner;
+public class TicTacToeBoard{
 
+    // Method to get slot number from user
+    public static int getPlayerSlot() {
+        Scanner scanner = new Scanner(System.in);
+        int slot;
+
+        System.out.print("Enter a slot number (1-9): ");
+        slot = scanner.nextInt();
+
+        // Validate input range
+        while (slot < 1 || slot > 9) {
+            System.out.print("Invalid slot. Please enter a number between 1 and 9: ");
+            slot = scanner.nextInt();
+        }
+
+        return slot; // Return valid slot value
+    }
+
+    // Example main method showing usage
     public static void main(String[] args) {
-        
-        // Step 1: Create a 3x3 board
-        char[][] board = new char[3][3];
+        int selectedSlot;
 
-        // Step 2: Initialize the board with '-'
-        for (int i = 0; i < 3; i++) {          // rows
-            for (int j = 0; j < 3; j++) {      // columns
-                board[i][j] = '-';
-            }
-        }
+        selectedSlot = getPlayerSlot(); // Control returns to game logic
 
-        // Step 3: Print the board
-        System.out.println("Tic-Tac-Toe Board:");
-        
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                System.out.print(board[i][j] + " ");
-            }
-            System.out.println(); // move to next row
-        }
+        System.out.println("You selected slot: " + selectedSlot);
     }
 }
